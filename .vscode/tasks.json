@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Подготовить окружение",
+      "type": "shell",
+      "command": "if (-not (Test-Path .venv)) { python -m venv .venv }",
+      "linux": { "command": "[ -d .venv ] || python3 -m venv .venv" },
+      "osx": { "command": "[ -d .venv ] || python3 -m venv .venv" },
+      "presentation": { "reveal": "silent", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ЛР2: запуск калькулятора",
+      "type": "shell",
+      "dependsOn": "Подготовить окружение",
+      "command": ".\\.venv\\Scripts\\python.exe -m well_calc.main",
+      "linux": { "command": ".venv/bin/python -m well_calc.main" },
+      "osx": { "command": ".venv/bin/python -m well_calc.main" },
+      "options": { "env": { "PYTHONPATH": "src", "PYTHONIOENCODING": "utf-8" } },
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true, "clear": true },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: well_calc.main",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "well_calc.main",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src", "PYTHONIOENCODING": "utf-8" },
+      "console": "integratedTerminal"
+    }
+  ]
+}
